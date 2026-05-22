@@ -1,0 +1,9 @@
+name: DEFAULT
+root_dir: D:\cuda\Dataset\cddpm_training         #D:\cuda\Dataset\cddpm_training\target
+image_channels: 1
+use_paired: false
+target_subdir: target
+condition_subdir: corrupted
+enable_split: false
+val_fraction: 0.1
+split_seed: 42

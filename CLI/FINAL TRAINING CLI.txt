@@ -1,0 +1,37 @@
+Final VQGAN Training 1: 
+
+set PYTHONPATH=%cd% && set PL_TORCH_DISTRIBUTED_BACKEND=gloo && python train\train_vqgan.py dataset=default dataset.root_dir="D:\cuda\Dataset\VQGAN_training" model=vq_gan_3d model.gpus=1 model.default_root_dir="D:/cuda/MOCO-CDDPM/checkpoints/VQGAN_Final" model.default_root_dir_postfix=own_dataset model.precision=16 model.downsample=[4,4,4] model.embedding_dim=8 model.n_hiddens=16 model.num_groups=4 model.batch_size=1 model.num_workers=2 model.n_codes=16384 model.gradient_clip_val=1.0 model.lr=3e-4 model.discriminator_iter_start=50000 model.perceptual_weight=4 model.image_gan_weight=1 model.video_gan_weight=1 model.gan_feat_weight=4 model.accumulate_grad_batches=2 model.max_epochs=50  
+
+
+Final VQGAN Training 2:
+
+set PYTHONPATH=%cd% && set PL_TORCH_DISTRIBUTED_BACKEND=gloo && python train\train_vqgan.py dataset=default dataset.root_dir="D:\cuda\Dataset\VQGAN_training" model=vq_gan_3d model.gpus=1 model.default_root_dir="D:/cuda/MOCO-CDDPM/checkpoints/VQGAN_Final2" model.default_root_dir_postfix=own_dataset model.precision=16 model.downsample=[4,4,4] model.embedding_dim=8 model.n_hiddens=16 model.num_groups=4 model.batch_size=1 model.num_workers=2 model.n_codes=16384 model.gradient_clip_val=1.0 model.lr=3e-4 model.discriminator_iter_start=10000 model.perceptual_weight=4 model.image_gan_weight=1 model.video_gan_weight=1 model.gan_feat_weight=4 model.accumulate_grad_batches=2 model.max_epochs=50
+
+
+Pretraining:
+
+set PYTHONPATH=%cd% && python train\train_ddpm.py model=ddpm dataset=default dataset.use_paired=false model.denoising_fn=Unet3D model.vqgan_ckpt="D:/cuda/MOCO-CDDPM/checkpoints/VQGAN_Final/DEFAULT/own_dataset/lightning_logs/version_0/checkpoints/latest_checkpoint.ckpt" model.diffusion_img_size=40 model.diffusion_depth_size=16 model.diffusion_num_channels=8 model.dim_mults=[1,2,4,8] model.batch_size=8 model.num_workers=2 model.gradient_accumulate_every=1 model.train_lr=1e-4 model.ema_decay=0.995 model.save_and_sample_every=1000 model.gpus=0 model.amp=True model.results_folder="D:/cuda/MOCO-CDDPM/checkpoints/ddpm_final" model.results_folder_postfix=full_dataset_pretraining_500
+
+(Trained till 258 epoch Date_9 JAN)
+
+
+
+Pretraining after 259 epoch with vq_gan: 
+
+set PYTHONPATH=%cd% && python train\train_ddpm.py model=ddpm dataset=default dataset.use_paired=false model.denoising_fn=Unet3D model.vqgan_ckpt="D:/cuda/MOCO-CDDPM/checkpoints/vq_gan/DEFAULT/own_dataset/lightning_logs/version_0/checkpoints/latest_checkpoint.ckpt" model.diffusion_img_size=40 model.diffusion_depth_size=16 model.diffusion_num_channels=8 model.dim_mults=[1,2,4,8] model.batch_size=4 model.num_workers=2 model.gradient_accumulate_every=1 model.train_lr=1e-4 model.ema_decay=0.995 model.save_and_sample_every=1000 model.gpus=0 model.amp=True model.results_folder="D:/cuda/MOCO-CDDPM/checkpoints/ddpm_final" model.results_folder_postfix=full_dataset_pretraining_500 model.load_milestone="D:\cuda\MOCO-CDDPM\checkpoints\ddpm_final\DEFAULT\full_dataset_pretraining_500\model-259.pt" 
+
+
+CDDPM training: (from 350) later 380, 400, 435, 467, 511,534, (vq_gan from 555)
+
+
+set PYTHONPATH=%cd% && python train\train_ddpm.py model=ddpm dataset=default dataset.use_paired=true dataset.target_subdir=target dataset.condition_subdir=corrupted  model.denoising_fn=Unet3D model.vqgan_ckpt="D:/cuda/MOCO-CDDPM/checkpoints/vq_gan/DEFAULT/own_dataset/lightning_logs/version_0/checkpoints/latest_checkpoint.ckpt" model.diffusion_img_size=40 model.diffusion_depth_size=16 model.diffusion_num_channels=8 model.dim_mults=[1,2,4,8] model.batch_size=4 model.num_workers=2 model.gradient_accumulate_every=1 model.train_lr=1e-4 model.ema_decay=0.995 model.save_and_sample_every=1000 model.gpus=0 model.amp=True +model.fixed_sampling_seed=1 model.results_folder="D:/cuda/MOCO-CDDPM/checkpoints/ddpm_final" model.results_folder_postfix=CDDPM_full_dataset_500 model.load_milestone="D:\cuda\MOCO-CDDPM\checkpoints\ddpm_final\DEFAULT\CDDPM_full_dataset_500\model-555.pt" +model.fixed_condition_path="D:/MRI Datasets/MRART_severe/test.nii" +model.fixed_target_path="D:/MRI Datasets/MRART_standard/test.nii"
+
+
+
+sampling: 
+
+set PYTHONPATH=%cd% && python tools\sample_once.py model=ddpm dataset=default dataset.use_paired=true dataset.target_subdir=target dataset.condition_subdir=corrupted model.denoising_fn=Unet3D "model.vqgan_ckpt=D:/cuda/MOCO-CDDPM/checkpoints/VQGAN_Final/DEFAULT/own_dataset/lightning_logs/version_0/checkpoints/latest_checkpoint.ckpt" model.diffusion_img_size=40 model.diffusion_depth_size=16 model.diffusion_num_channels=8 model.dim_mults=[1,2,4,8] model.load_milestone="D:\cuda\MOCO-CDDPM\checkpoints\ddpm_final\DEFAULT\CDDPM_full_dataset_500\model-365.pt" model.results_folder="D:/cuda/MOCO-CDDPM/checkpoints/ddpm_final" model.results_folder_postfix=sampling_365
+
+
+
+
