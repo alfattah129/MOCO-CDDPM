@@ -15,45 +15,7 @@ The goal is to reconstruct motion-free 3D MRI volumes from motion-corrupted inpu
 ![MoCo-cDDPM model architecture](assets/Model%20Architecture.jpg)
 
 
-## Repository Layout
 
-```text
-config/
-  base_cfg.yaml
-  dataset/default.yaml
-  model/ddpm.yaml
-  model/vq_gan_3d.yaml
-
-dataset/
-  default.py
-
-train/
-  train_vqgan.py
-  train_ddpm.py
-  get_dataset.py
-
-ddpm/
-  diffusion.py
-  unet.py
-
-vq_gan_3d/
-  model/vqgan.py
-  model/codebook.py
-  model/lpips.py
-
-tools/
-  sample_once.py
-
-notebooks/
-  cddpm_sampling.ipynb
-
-comparison models/
-  highresnet/
-  highresnet.ipynb
-  swineunetr.ipynb
-  unet3d.ipynb
-  dynunet.ipynb
-```
 
 ## Setup
 
